@@ -18,7 +18,6 @@ def main():
 	dial = np.roll(dial, 50)
 	
 	commands = read_input()
-	#commands = np.array([-68, -30, 48, -5, 60, -55, -1, -99, 14, -82])
 
 	for command in commands:
 		for j in np.arange(np.abs(command), dtype=int)+1:
