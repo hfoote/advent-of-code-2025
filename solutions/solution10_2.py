@@ -22,17 +22,6 @@ def parse_instruction(lights, buttons, joltages):
 
 	return lights_parsed, button_mat, joltages_parsed
 
-def press_buttons(N_joltages, buttons):
-	test_joltage = np.zeros(N_joltages, dtype=int)
-	if len(buttons) > 1:
-		buttons_flattened = np.concatenate(buttons).ravel()
-	else:
-		buttons_flattened = buttons
-	pressed, n_times = np.unique(buttons_flattened, return_counts=True)
-
-	test_joltage[pressed] = n_times
-	return test_joltage
-
 def main():
 	light_diagrams, button_diagrams, joltages = read_input()
 
@@ -50,7 +39,7 @@ def main():
 		# create the objective function (sum of presses)
 		prob += np.sum(vars)
 
-		# create the constraints (sum of presses equals)
+		# create the constraints (sum of presses equals target joltage)
 		for k in range(buttons.shape[0]):
 			prob += np.sum(buttons[k] * vars) == joltage[k]
 
